@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EMC - Happy Women's Day</title>
+    <style>
+        :root {
+            --pink-main: #ff85a2;
+            --pink-light: #fff0f3;
+            --pink-dark: #ff4d6d;
+            --emc-color: #ff0a54;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: var(--pink-light);
+            font-family: 'Arial', sans-serif;
+            overflow: hidden;
+        }
+
+        /* Chữ EMC trên đầu */
+        .header-emc {
+            font-size: 5rem;
+            font-weight: 900;
+            color: var(--emc-color);
+            text-shadow: 0 0 20px rgba(255, 10, 84, 0.3);
+            margin-bottom: 20px;
+            letter-spacing: 10px;
+            animation: pulse 2s infinite ease-in-out;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.05); opacity: 0.8; }
+        }
+
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 30px;
+            box-shadow: 0 15px 35px rgba(255, 77, 109, 0.2);
+            text-align: center;
+            z-index: 10;
+            max-width: 400px;
+            border: 2px solid var(--pink-main);
+        }
+
+        h1 {
+            color: var(--pink-dark);
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+
+        #wish-text {
+            font-size: 1.1rem;
+            color: #444;
+            min-height: 90px;
+            line-height: 1.6;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        button {
+            background: linear-gradient(45deg, var(--pink-main), var(--pink-dark));
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1rem;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: 0.3s;
+            box-shadow: 0 5px 15px rgba(255, 77, 109, 0.4);
+        }
+
+        button:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 20px rgba(255, 77, 109, 0.6);
+        }
+
+        /* Hiệu ứng hoa rơi */
+        .flower {
+            position: absolute;
+            top: -50px;
+            pointer-events: none;
+            z-index: 1;
+            animation: fall linear forwards;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(110vh) rotate(360deg);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header-emc">EMC</div>
+
+    <div class="container">
+        <h1>Chúc Mừng Ngày 8/3! 💖</h1>
+        <div id="wish-text">Hãy nhấn nút để nhận một điều ngọt ngào...</div>
+        <button onclick="luckyWish()">Bấm Để Nhận Quà 🌸</button>
+    </div>
+
+    <script>
+        const wishes = [
+            "Chúc các bóng hồng nhà EMC luôn rạng rỡ như những đóa hoa!",
+            "Chúc bạn nhận được thật nhiều yêu thương và quà cáp trong ngày hôm nay.",
+            "Mong bạn luôn tự tin, bản lĩnh và là phiên bản hạnh phúc nhất của chính mình.",
+            "Chúc bạn một ngày 8/3 ngập tràn tiếng cười và niềm vui bất ngờ!",
+            "Bạn là duy nhất, là tuyệt vời nhất. Chúc mừng ngày của phái đẹp!",
+            "Chúc bạn mãi trẻ trung, xinh đẹp và gặt hái được nhiều thành công tại EMC!",
+            "Gửi đến bạn một cái ôm ấm áp và ngàn lời chúc tốt đẹp nhất!"
+        ];
+
+        const icons = ['🌸', '🌷', '🌹', '🌺', '🍃', '✨'];
+
+        function luckyWish() {
+            // Thay đổi câu chúc
+            const textElement = document.getElementById('wish-text');
+            const randomWish = wishes[Math.floor(Math.random() * wishes.length)];
+            textElement.style.opacity = 0;
+            
+            setTimeout(() => {
+                textElement.innerText = randomWish;
+                textElement.style.opacity = 1;
+                textElement.style.transition = '0.5s';
+            }, 200);
+
+            // Tạo hoa rơi
+            for(let i = 0; i < 40; i++) {
+                createFlower();
+            }
+        }
+
+        function createFlower() {
+            const flower = document.createElement('div');
+            flower.className = 'flower';
+            flower.innerText = icons[Math.floor(Math.random() * icons.length)];
+            
+            flower.style.left = Math.random() * 100 + 'vw';
+            flower.style.fontSize = Math.random() * 20 + 15 + 'px';
+            flower.style.animationDuration = Math.random() * 3 + 2 + 's';
+            flower.style.opacity = Math.random();
+            
+            document.body.appendChild(flower);
+
+            setTimeout(() => {
+                flower.remove();
+            }, 5000);
+        }
+    </script>
+</body>
+</html>
